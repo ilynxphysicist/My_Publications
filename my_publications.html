@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S. Martins-Filho — Publications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #faf6ec;
+    --bg-alt: #f2ecdc;
+    --line: #d8cfb8;
+    --ink: #211f1a;
+    --ink-dim: #6b6252;
+    --red: #96271f;
+    --blue: #1f4a80;
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', Arial, sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+
+  header{
+    border-bottom:3px solid var(--ink);
+    padding:36px 0 22px;
+  }
+  .masthead{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:8px 24px;
+  }
+  h1.name{
+    font-family:'Source Serif 4', Georgia, serif;
+    font-weight:700;
+    font-size:26px;
+    margin:0;
+    color:var(--ink);
+  }
+  .affil{
+    font-size:13.5px;
+    color:var(--ink-dim);
+    margin:6px 0 0;
+  }
+  .id-links{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    display:flex;
+    gap:14px;
+  }
+  .id-links a{color:var(--red);}
+  .research-line{
+    margin:16px 0 0;
+    font-size:13.5px;
+    color:var(--ink-dim);
+    border-top:1px solid var(--line);
+    padding-top:12px;
+  }
+  .research-line strong{color:var(--ink); font-weight:600;}
+
+  .summary-bar{
+    display:flex;
+    gap:28px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-dim);
+    flex-wrap:wrap;
+  }
+  .summary-bar b{color:var(--ink); font-size:15px; font-family:'IBM Plex Sans', sans-serif; font-weight:600;}
+
+  .listing{padding:8px 0 40px;}
+  .year-row{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-dim);
+    letter-spacing:.06em;
+    margin:26px 0 4px;
+    padding-bottom:4px;
+    border-bottom:1px solid var(--line);
+  }
+  .listing .year-row:first-child{margin-top:8px;}
+
+  article.pub{
+    display:grid;
+    grid-template-columns:88px 1fr;
+    gap:2px 16px;
+    padding:11px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .pub-id{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-dim);
+    padding-top:2px;
+  }
+  .pub-id a{color:var(--ink-dim);}
+  .pub-id a:hover{color:var(--red);}
+  .pub-main{min-width:0;}
+  .pub-title{
+    font-size:15px;
+    font-weight:500;
+    color:var(--ink);
+    margin:0 0 3px;
+    line-height:1.35;
+  }
+  .pub-title .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--red);
+    border:1px solid var(--red);
+    padding:1px 5px;
+    border-radius:var(--radius);
+    margin-left:8px;
+    white-space:nowrap;
+    vertical-align:2px;
+  }
+  .pub-authors{
+    font-size:13px;
+    color:var(--ink-dim);
+    margin:0 0 2px;
+  }
+  .pub-authors .self{color:var(--ink); font-weight:600;}
+  .pub-venue{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-dim);
+    margin:0;
+  }
+  .pub-venue a{color:var(--blue);}
+  .pub-links{
+    display:flex;
+    gap:12px;
+    margin:5px 0 0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+  }
+  .pub-links a{color:var(--red);}
+  .pub-links a:hover{color:var(--blue);}
+
+  @media (max-width:560px){
+    article.pub{grid-template-columns:1fr;}
+    .pub-id{padding-top:0; margin-bottom:2px;}
+    .masthead{flex-direction:column; align-items:flex-start;}
+  }
+
+  footer{
+    border-top:3px solid var(--ink);
+    padding:20px 0 40px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-dim);
+  }
+  footer a{color:var(--ink-dim); border-bottom:1px solid var(--line);}
+  footer a:hover{color:var(--red); border-color:var(--red);}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="masthead">
+      <div>
+        <h1 class="name">S. Martins-Filho</h1>
+        <p class="affil">Instituto de Física Teórica, UNESP — São Paulo, Brazil</p>
+      </div>
+      <div class="id-links">
+        <a href="https://inspirehep.net/authors/2066938" target="_blank" rel="noopener">INSPIRE-HEP ↗</a>
+        <a href="https://arxiv.org/search/?searchtype=author&query=Martins-Filho%2C+S" target="_blank" rel="noopener">arXiv ↗</a>
+      </div>
+    </div>
+    <p class="research-line"><strong>Research:</strong>  QFT · QFT at finite temperature · gauge theories · first-order gauge theories · gravity · Batalin-Vilkovisky formalism · renormalization · background field method</p>
+  </header>
+
+  <div class="summary-bar">
+    <span><b>21</b> papers</span>
+    <span><b>2020–2026</b> range</span>
+    <span><b>4</b> not yet published</span>
+  </div>
+
+  <div class="listing">
+
+    <p class="year-row">2026</p>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2612.15406" target="_blank" rel="noopener">2612.15406</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Screened massive expansion of Yang-Mills theory in first-order form <span class="tag">not yet published</span></p>
+        <p class="pub-authors"><span class="self">S. Martins-Filho</span>, G. Krein</p>
+        <p class="pub-venue">Preprint, hep-th</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2612.15406" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2612.15406" target="_blank" rel="noopener">pdf</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2610.21706" target="_blank" rel="noopener">2610.21706</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Renormalization of Quantum Gravity with Lagrange Multiplier Fields <span class="tag">not yet published</span></p>
+        <p class="pub-authors">F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span>, D. G. C. McKeon</p>
+        <p class="pub-venue">Preprint, hep-th</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2610.21706" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2610.21706" target="_blank" rel="noopener">pdf</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2610.06564" target="_blank" rel="noopener">2610.06564</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Quantum gravity in the Landau background gauge</p>
+        <p class="pub-authors">J. Frenkel, <span class="self">S. Martins-Filho</span></p>
+        <p class="pub-venue">Phys. Rev. D 114, 085019 (2026)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2610.06564" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2610.06564" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1103/77r5-31gd" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2606.02361" target="_blank" rel="noopener">2606.02361</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Spin correlations in two-particle systems: a pedagogically motivated comparison of computational approaches</p>
+        <p class="pub-authors"><span class="self">S. Martins-Filho</span></p>
+        <p class="pub-venue">Rev. Bras. Ens. Fís. 48, e20260134 (2026)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2606.02361" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2606.02361" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1590/1806-9126-RBEF-2026-0134" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2605.17817" target="_blank" rel="noopener">2605.17817</a></div>
+      <div class="pub-main">
+        <p class="pub-title">A Renormalizable and Unitary Approach to Quantum Gravity <span class="tag">not yet published</span></p>
+        <p class="pub-authors">D. G. C. McKeon, F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span></p>
+        <p class="pub-venue">Honorable mention, Gravity Research Foundation 2026 Essay Awards</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2605.17817" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2605.17817" target="_blank" rel="noopener">pdf</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2604.25117" target="_blank" rel="noopener">2604.25117</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Covariant quantization of the Einstein-Hilbert theory in first-order form</p>
+        <p class="pub-authors"><span class="self">S. Martins-Filho</span></p>
+        <p class="pub-venue">Ann. Phys. 492, 170518 (2026)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2604.25117" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2604.25117" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1016/j.aop.2026.170518" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2603.23332" target="_blank" rel="noopener">2603.23332</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Quantum gravity and matter fields in a general background gauge</p>
+        <p class="pub-authors">J. Frenkel, <span class="self">S. Martins-Filho</span></p>
+        <p class="pub-venue">Phys. Rev. D 113, 085012 (2026)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2603.23332" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2603.23332" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1103/q186-6z44" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2601.10593" target="_blank" rel="noopener">2601.10593</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Supergravity with Lagrange Multiplier Fields in 2+1 Dimensions <span class="tag">not yet published</span></p>
+        <p class="pub-authors">D. G. C. McKeon, F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span></p>
+        <p class="pub-venue">Submitted to Canadian Journal of Physics</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2601.10593" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2601.10593" target="_blank" rel="noopener">pdf</a>
+        </p>
+      </div>
+    </article>
+
+    <p class="year-row">2025</p>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2510.17615" target="_blank" rel="noopener">2510.17615</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Equivalence of first and second order formulations of the Einstein-Hilbert theory</p>
+        <p class="pub-authors">F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span>, D. G. C. McKeon</p>
+        <p class="pub-venue">Phys. Rev. D 113, 026001 (2026)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2510.17615" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2510.17615" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1103/x6h1-bg4n" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2505.14554" target="_blank" rel="noopener">2505.14554</a></div>
+      <div class="pub-main">
+        <p class="pub-title">A Renormalizable Model of Quantized Gravitational and Matter Fields</p>
+        <p class="pub-authors">D. G. C. McKeon, F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span></p>
+        <p class="pub-venue">Annals Phys. 480, 170101 (2025)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2505.14554" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2505.14554" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1016/j.aop.2025.170101" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2504.04666" target="_blank" rel="noopener">2504.04666</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Covariant quantization of gauge theories with Lagrange multipliers <span class="tag">PhD thesis</span></p>
+        <p class="pub-authors"><span class="self">S. Martins-Filho</span></p>
+        <p class="pub-venue">Universidade de São Paulo (2025)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2504.04666" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2504.04666" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.11606/T.43.2024.tde-19122024-130256" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <p class="year-row">2024</p>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2409.10493" target="_blank" rel="noopener">2409.10493</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Renormalization of the Einstein-Cartan Theory in First-Order Form</p>
+        <p class="pub-authors">F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span>, D. G. C. McKeon</p>
+        <p class="pub-venue">Annals of Physics 470, 169801 (2024)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2409.10493" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2409.10493" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1016/j.aop.2024.169801" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2401.16343" target="_blank" rel="noopener">2401.16343</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Quantization of Einstein-Cartan theory in the first order form</p>
+        <p class="pub-authors">F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span>, D. G. C. McKeon</p>
+        <p class="pub-venue">Annals of Physics 462, 169607 (2024)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2401.16343" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2401.16343" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1016/j.aop.2024.169607" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2401.11133" target="_blank" rel="noopener">2401.11133</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Field redefinition invariant Lagrange multiplier formalism with gauge symmetries</p>
+        <p class="pub-authors">D. G. C. McKeon, F. T. Brandt, <span class="self">S. Martins-Filho</span></p>
+        <p class="pub-venue">Eur. Phys. J. C 84, 399 (2024)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2401.11133" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2401.11133" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1140/epjc/s10052-024-12764-z" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <p class="year-row">2023</p>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2212.05629" target="_blank" rel="noopener">2212.05629</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Field redefinition invariant Lagrange multiplier formalism</p>
+        <p class="pub-authors">F. T. Brandt, <span class="self">S. Martins-Filho</span></p>
+        <p class="pub-venue">Annals of Physics 453, 169323 (2023)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2212.05629" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2212.05629" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1016/j.aop.2023.169323" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <p class="year-row">2021</p>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2110.07694" target="_blank" rel="noopener">2110.07694</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Forward scattering amplitudes in the imaginary time formalism</p>
+        <p class="pub-authors">F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span>, D. G. C. McKeon, G. S. S. Sakoda</p>
+        <p class="pub-venue">Phys. Rev. D 104, 105007 (2021)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2110.07694" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2110.07694" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1103/PhysRevD.104.105007" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2105.00318" target="_blank" rel="noopener">2105.00318</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Thermal gauge theories with Lagrange multiplier fields</p>
+        <p class="pub-authors">F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span>, D. G. C. McKeon, G. S. S. Sakoda</p>
+        <p class="pub-venue">Canadian Journal of Physics 100(3), 139–144 (2022)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2105.00318" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2105.00318" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1139/cjp-2021-0248" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2102.02854" target="_blank" rel="noopener">2102.02854</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Restricting loop expansions in gauge theories coupled to matter</p>
+        <p class="pub-authors">F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span>, D. G. C. McKeon</p>
+        <p class="pub-venue">Annals of Physics 434, 168659 (2021)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2102.02854" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2102.02854" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1016/j.aop.2021.168659" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2009.09553" target="_blank" rel="noopener">2009.09553</a></div>
+      <div class="pub-main">
+        <p class="pub-title">On Restricting First Order Form of Gauge Theories to One-Loop Order</p>
+        <p class="pub-authors">F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span>, D. G. C. McKeon</p>
+        <p class="pub-venue">Annals Phys. 427, 168426 (2021)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2009.09553" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2009.09553" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1016/j.aop.2021.168426" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <p class="year-row">2020</p>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2007.04841" target="_blank" rel="noopener">2007.04841</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Structural identities in the first order formulation of quantum gravity</p>
+        <p class="pub-authors">F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span>, D. G. C. McKeon</p>
+        <p class="pub-venue">Phys. Rev. D 102, 045013 (2020)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2007.04841" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2007.04841" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1103/PhysRevD.102.045013" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-id"><a href="https://arxiv.org/abs/2003.06819" target="_blank" rel="noopener">2003.06819</a></div>
+      <div class="pub-main">
+        <p class="pub-title">Consistency Conditions for the First-Order Formulation of Yang-Mills Theory</p>
+        <p class="pub-authors">F. T. Brandt, J. Frenkel, <span class="self">S. Martins-Filho</span>, D. G. C. McKeon</p>
+        <p class="pub-venue">Phys. Rev. D 101, 085013 (2020)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2003.06819" target="_blank" rel="noopener">abs</a>
+          <a href="https://arxiv.org/pdf/2003.06819" target="_blank" rel="noopener">pdf</a>
+          <a href="https://doi.org/10.1103/PhysRevD.101.085013" target="_blank" rel="noopener">doi</a>
+        </p>
+      </div>
+    </article>
+
+  </div>
+
+  <footer>
+    Instituto de Física Teórica, UNESP — Rua Dr. Bento Teobaldo Ferraz, 271, São Paulo, SP, Brazil ·
+    Full record on <a href="https://inspirehep.net/authors/2066938" target="_blank" rel="noopener">INSPIRE-HEP</a>
+  </footer>
+</div>
+
+</body>
+</html>
