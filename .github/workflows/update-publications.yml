@@ -36,7 +36,7 @@ jobs:
       - name: Prepare the site
         run: |
           mkdir -p _site
-          cp martins-filho-publications.html _site/martins-filho-publications.html
+          cp martins-filho-publications.html _site/my_publications.html
           cp martins-filho-publications.html _site/index.html
 
       - uses: actions/configure-pages@v6
