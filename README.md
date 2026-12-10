@@ -1,6 +1,6 @@
 # Publications page updater
 
-`update_publications.py` rebuilds `martins-filho-publications.html` from
+`update_publications.py` rebuilds `my_publications.html` from
 
 * **INSPIRE-HEP** (author 2066938): the list of papers, journal references, DOIs, thesis record and **citation counts** (per paper, total, h-index);
 * **arXiv** (the papers of https://arxiv.org/search/?searchtype=author&query=Martins-Filho%2C+S): titles, author lists, comments ("submitted to …"), journal-ref, primary category, and any preprint that INSPIRE has not harvested yet.
