@@ -15,10 +15,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - uses: actions/checkout@v6        # Node 24; Python 3 is already on the runner
       - name: Fetch INSPIRE + arXiv and rebuild the page
         env:
           PUBS_CONTACT_EMAIL: ${{ secrets.PUBS_CONTACT_EMAIL }}
