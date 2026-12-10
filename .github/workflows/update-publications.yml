@@ -1,26 +1,53 @@
-# Regenerates the publications page every Monday and commits it if anything changed.
-# Put this file in .github/workflows/ of the repository that hosts the page
-# (with update_publications.py, overrides.json and martins-filho-publications.html at the top level).
+# Rebuilds the publications page from INSPIRE-HEP + arXiv and publishes it on GitHub Pages.
+# Runs every Monday, on every push to main (e.g. after editing overrides.json), and on demand.
+# Needs: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
 name: Update publications
 
 on:
   schedule:
     - cron: "17 9 * * 1"        # Mondays 09:17 UTC (06:17 in São Paulo)
-  workflow_dispatch:             # "Run workflow" button for an update on demand
+  push:
+    branches: [main]
+  workflow_dispatch:             # "Run workflow" button
 
 permissions:
-  contents: write
+  contents: write                # commit the regenerated page back to the repo
+  pages: write                   # publish to GitHub Pages
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6        # Node 24; Python 3 is already on the runner
+      - uses: actions/checkout@v6
+
       - name: Fetch INSPIRE + arXiv and rebuild the page
         env:
           PUBS_CONTACT_EMAIL: ${{ secrets.PUBS_CONTACT_EMAIL }}
         run: python3 update_publications.py --out martins-filho-publications.html
-      - name: Commit if the page changed
+
+      - name: Prepare the site
+        run: |
+          mkdir -p _site
+          cp martins-filho-publications.html _site/martins-filho-publications.html
+          cp martins-filho-publications.html _site/index.html
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - name: Publish on GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+      - name: Commit the page to the repo if it changed
         run: |
           if git diff --quiet -- martins-filho-publications.html; then echo "no changes"; exit 0; fi
           git config user.name "github-actions[bot]"
