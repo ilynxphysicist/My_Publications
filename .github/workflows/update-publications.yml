@@ -1,0 +1,33 @@
+# Regenerates the publications page every Monday and commits it if anything changed.
+# Put this file in .github/workflows/ of the repository that hosts the page
+# (with update_publications.py, overrides.json and martins-filho-publications.html at the top level).
+name: Update publications
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"        # Mondays 09:17 UTC (06:17 in São Paulo)
+  workflow_dispatch:             # "Run workflow" button for an update on demand
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch INSPIRE + arXiv and rebuild the page
+        env:
+          PUBS_CONTACT_EMAIL: ${{ secrets.PUBS_CONTACT_EMAIL }}
+        run: python3 update_publications.py --out martins-filho-publications.html
+      - name: Commit if the page changed
+        run: |
+          if git diff --quiet -- martins-filho-publications.html; then echo "no changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add martins-filho-publications.html
+          git commit -m "Update publications from INSPIRE-HEP and arXiv"
+          git push
